@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8e4eb">
+<meta name="description" content="24 días de recuerdos, sorpresas y cariño.">
+<title>24 días contigo 💗</title>
+<style>
+:root{--ink:#503444;--berry:#884d68;--rose:#d987a5;--rose2:#f4cbd8;--paper:#fffaf8;--line:#ead3d9;--gold:#c9a16c;--shadow:0 18px 45px rgba(90,48,67,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 15% 8%,#fff 0,transparent 31%),radial-gradient(ellipse at 88% 28%,#fff9 0,transparent 28%),linear-gradient(145deg,#fff8fa,#f7e1e9 54%,#f4e9e2);overflow-x:hidden}
+button,a{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #c66f91;outline-offset:3px}
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.float-heart{position:absolute;bottom:-70px;color:rgba(197,103,141,.20);animation:floatUp linear infinite;user-select:none}
+@keyframes floatUp{0%{transform:translate3d(0,0,0) rotate(-12deg);opacity:0}12%{opacity:.75}85%{opacity:.55}100%{transform:translate3d(24px,-115vh,0) rotate(22deg);opacity:0}}
+.page{position:relative;z-index:1;width:min(1050px,94%);margin:0 auto;padding:28px 0 52px}
+header{text-align:center;padding:22px 12px 28px}
+.eyebrow{color:#a36e83;font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+h1{margin:12px 0 10px;color:#704356;font-size:clamp(42px,8vw,72px);line-height:1.02;font-weight:400;letter-spacing:-.045em}
+h1 em{color:#cf7798;font-weight:400}
+.subtitle{max-width:580px;margin:0 auto;color:#806575;font:15px/1.75 Arial,sans-serif}
+.date-pill{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 15px;border:1px solid #e7c2d0;border-radius:30px;background:#fff9;color:#96637b;font:11px Arial,sans-serif}
+.countdown-panel{width:min(470px,100%);margin:19px auto 0;padding:15px 17px 13px;border:1px solid #e9c7d3;border-radius:20px;background:linear-gradient(145deg,#fffdfcdd,#fff0f5e8);box-shadow:0 8px 22px #8d476313}
+.countdown-title{margin:0 0 11px;color:#956078;font:11px Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.countdown-unit{padding:8px 4px 7px;border:1px solid #f0d9e1;border-radius:12px;background:#fff9}
+.countdown-unit strong{display:block;color:#82445f;font:27px/1 Georgia,serif;font-variant-numeric:tabular-nums}
+.countdown-unit span{display:block;margin-top:5px;color:#a36e83;font:9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.countdown-note{min-height:15px;margin:10px 0 0;color:#a27689;font:10px/1.5 Arial,sans-serif}
+@media(max-width:420px){.countdown-panel{padding:13px 10px}.countdown-unit strong{font-size:23px}.countdown-grid{gap:5px}}
+.board-shell{padding:16px;border:1px solid #fff;border-radius:28px;background:#ffffff70;box-shadow:var(--shadow)}
+.board{padding:clamp(14px,3vw,28px);border:1px solid #f0dfe1;border-radius:20px;background:radial-gradient(circle at 12px 12px,#e8c5d033 1px,transparent 1.6px),linear-gradient(145deg,#fffdfb,#fff4f4);background-size:23px 23px,auto}
+.board-heading{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 20px;color:#a66d84;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.board-heading:before,.board-heading:after{content:"✦";color:var(--gold);font-size:13px}
+.calendar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px;align-items:center}
+.door{--tilt:0deg;position:relative;isolation:isolate;min-width:0;min-height:132px;padding:13px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid #edc8d4;border-radius:17px 17px 20px 20px;background:linear-gradient(150deg,#fff,#ffeaf1);color:#95566f;box-shadow:0 7px 15px #8d47631a,inset 0 1px #fff;cursor:pointer;transform:rotate(var(--tilt));transition:transform .2s,box-shadow .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
+.door:nth-child(5n+1){--tilt:-1.5deg}.door:nth-child(5n+2){--tilt:1.2deg}.door:nth-child(5n+3){--tilt:-.6deg}.door:nth-child(5n+4){--tilt:1.6deg}.door:nth-child(5n){--tilt:-1deg}
+.door:before{content:"";position:absolute;z-index:-1;inset:6px;border:1px dashed #d98eaa55;border-radius:12px;pointer-events:none}
+.door:hover:not(:disabled){z-index:2;transform:translateY(-5px) rotate(0) scale(1.025);box-shadow:0 13px 23px #8d47632c}
+.door:disabled{cursor:default;opacity:.77;filter:saturate(.72)}
+.door .symbol{font-size:20px;line-height:1}.door .number{font-size:34px;line-height:1;color:#82445f}.door .label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a36e83;font:10px Arial,sans-serif;letter-spacing:.04em}
+.door.envelope{border-radius:13px 13px 18px 18px;background:linear-gradient(155deg,#fff9f5,#f9dce6)}
+.door.polaroid{min-height:142px;padding:10px 8px 15px;border-radius:5px;background:#fff}.door.polaroid:before{inset:7px 7px 29px;border:1px solid #f0dfe2;border-radius:2px}.door.polaroid .symbol{display:grid;place-items:center;width:43px;height:42px;border-radius:8px;background:#fbedf1}
+.door.heart-door{border:0;background:transparent;box-shadow:none}.door.heart-door:before{inset:12px 8px 7px;border:0;border-radius:17px;background:linear-gradient(145deg,#ffe2eb,#f4bcd0);clip-path:polygon(50% 100%,4% 48%,4% 25%,12% 9%,29% 3%,50% 24%,71% 3%,88% 9%,96% 25%,96% 48%);transform:rotate(-3deg);box-shadow:0 8px 15px #8d476322}
+.door.special{background:linear-gradient(145deg,#fff8ef,#ffe7ed);border-color:#e5c6a5}
+.footer-note{margin:24px 0 0;text-align:center;color:#987789;font:11px/1.7 Arial,sans-serif}
+footer{padding:25px 12px 0;text-align:center;color:#987789;font:12px/1.8 Arial,sans-serif}
+.heart-mark{color:#cf7798}
+/* Ventana de cada sorpresa */
+.backdrop{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:15px;background:#3b2632a8;backdrop-filter:blur(7px)}
+.backdrop.show{display:flex;animation:fade .18s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{position:relative;width:min(650px,100%);max-height:94vh;overflow:auto;padding:30px clamp(17px,4vw,38px) 26px;border:1px solid #fff;border-radius:25px;background:radial-gradient(circle at 50% 0,#fff 0,#fffaf8 62%,#fff0f4 100%);box-shadow:0 24px 75px #21101c55;animation:pop .35s cubic-bezier(.2,.8,.25,1.15) both}
+@keyframes pop{from{transform:translateY(18px) scale(.94);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.close{position:sticky;float:right;top:0;width:34px;height:34px;margin:-14px -10px 0 8px;border:0;border-radius:50%;background:#fae7ed;color:#8f526d;font:24px/1 Arial,sans-serif;cursor:pointer}
+.reveal{clear:both;margin:0 auto 12px;text-align:center}
+.reveal-hearts{font:clamp(36px,8vw,50px)/1.15 Arial,sans-serif;letter-spacing:5px;color:#cf6f95;animation:heartPop .65s cubic-bezier(.2,.8,.2,1.2) both}
+.reveal-love{margin-top:3px;color:#ca668e;font:700 11px Arial,sans-serif;letter-spacing:.34em;text-indent:.34em;animation:fade .45s .1s both}
+@keyframes heartPop{0%{transform:scale(.2) rotate(-12deg);opacity:0}75%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.day-label{margin-top:9px;color:#ad7a90;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.modal h2{margin:10px 0 10px;color:#704356;font-size:clamp(27px,6vw,38px);line-height:1.12;font-weight:400;text-align:center}
+.modal-copy{max-width:525px;margin:0 auto;color:#76596a;font:14px/1.8 Arial,sans-serif;text-align:center;white-space:pre-line}
+.content{max-width:530px;margin:20px auto 0}
+.photo-card{max-width:430px;margin:17px auto 0;padding:9px 9px 13px;border:1px solid #f0dce1;background:white;box-shadow:0 8px 22px #6c3d4f1c;transform:rotate(-.5deg)}
+.photo-card img{display:block;width:100%;max-height:450px;object-fit:contain;background:#faf7f6}
+.photo-caption{margin:9px 3px 0;color:#9d7585;font:italic 12px Georgia,serif;text-align:center}
+.photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:start;margin-top:18px}
+.photo-pair .photo-card{width:100%;margin:0}.photo-pair img{max-height:310px}
+.media-video{display:block;width:min(100%,420px);max-height:520px;margin:18px auto 0;border-radius:15px;background:#211820;box-shadow:0 8px 22px #6c3d4f22}
+.audio-stack{display:grid;gap:13px;margin-top:18px}.audio-card{padding:13px;border:1px solid #edd4dd;border-radius:14px;background:#fff8fa}.audio-card strong{display:block;margin-bottom:8px;color:#8f536e;font:12px Arial,sans-serif}.audio-card audio{display:block;width:100%;height:42px}
+.activity{padding:16px;border:1px solid #eed7df;border-radius:18px;background:linear-gradient(145deg,#fff9fb,#fff1f5);text-align:center}
+.activity-intro{margin:0 0 14px;color:#8e6b7c;font:12px/1.65 Arial,sans-serif}
+.soft-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;margin:5px 3px;padding:10px 16px;border:1px solid #e2b7c8;border-radius:24px;background:#fff;color:#92536e;text-decoration:none;font:12px Arial,sans-serif;cursor:pointer;transition:transform .16s,background .16s}
+.soft-button:hover{transform:translateY(-2px);background:#ffeaf1}.soft-button.primary{border-color:#ce7b9b;background:#d987a5;color:white}
+.status{min-height:20px;margin:10px 0 0;color:#9d5c78;font:12px/1.5 Arial,sans-serif}
+.heart-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.secret-heart{width:67px;height:67px;border:1px solid #e9bdce;border-radius:20px;background:#fff;color:#d16e96;font:32px Arial,sans-serif;cursor:pointer;transition:.18s}.secret-heart:hover{transform:translateY(-4px) rotate(-4deg)}.secret-heart.found{background:#f7dce6;color:#a84d75}
+.revealed-list{display:grid;gap:8px;margin-top:13px}.revealed-note{padding:10px 12px;border-radius:12px;background:white;color:#79566a;font:12px/1.6 Arial,sans-serif;animation:fade .25s ease both}
+.flip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.flip-card{min-height:80px;padding:10px;border:1px solid #edc4d2;border-radius:13px;background:#fff;color:#a55e7b;font:12px/1.45 Arial,sans-serif;cursor:pointer}.flip-card .back{display:none;color:#765065}.flip-card.flipped{background:#fbe4ec}.flip-card.flipped .front{display:none}.flip-card.flipped .back{display:block}
+.song-box{text-align:center;padding:18px 14px;border:1px solid #edd5de;border-radius:16px;background:#fff}.song-note{margin:0 0 13px;color:#805b6c;font:13px/1.7 Arial,sans-serif}.song-name{display:block;margin-bottom:5px;color:#704356;font:23px Georgia,serif}
+.coupon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.coupon{min-height:150px;padding:14px 10px;border:1px dashed #d995ad;border-radius:16px;background:linear-gradient(145deg,#fff,#ffedf3);color:#94536e;cursor:pointer}.coupon .ticket-icon{display:block;margin-bottom:9px;font-size:28px}.coupon strong{display:block;font:13px/1.4 Arial,sans-serif}.coupon small{display:block;margin-top:8px;color:#9a7484;font:11px/1.5 Arial,sans-serif}.coupon.revealed{background:#f7dce6;border-style:solid}
+.scratch-wrap{position:relative;overflow:hidden;border-radius:14px;background:#f7e3ea}.scratch-message{display:grid;place-items:center;min-height:205px;padding:22px;color:#765065;font:14px/1.8 Arial,sans-serif;text-align:center;white-space:pre-line}.scratch-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.scratch-actions{margin-top:10px;text-align:center}
+.jar-button{display:grid;place-items:center;width:130px;height:130px;margin:6px auto 12px;border:3px solid #e2b0c2;border-radius:38% 38% 30% 30%;background:linear-gradient(145deg,#fff,#ffe5ed);box-shadow:inset 0 0 0 7px #fff8;cursor:pointer;transition:transform .2s;font-size:58px}.jar-button.shake{animation:shake .45s ease}@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}}
+.note-result{min-height:58px;display:grid;place-items:center;margin:12px 0 0;padding:13px;border:1px solid #efdae1;border-radius:13px;background:#fff;color:#815c70;font:14px/1.6 Georgia,serif}
+.quiz-progress{color:#a67389;font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.quiz-question{margin:10px 0 12px;color:#704356;font:18px/1.45 Georgia,serif}.quiz-options{display:grid;gap:8px}.quiz-option{width:100%;padding:11px 13px;border:1px solid #e9c9d4;border-radius:12px;background:#fff;color:#80566a;text-align:left;font:12px/1.45 Arial,sans-serif;cursor:pointer}.quiz-option:hover{background:#fff0f5}.quiz-option.chosen{border-color:#ce7b9b;background:#f9e0e8}.quiz-option:disabled{cursor:default}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery-item{padding:7px;border:1px solid #ecd2dc;border-radius:10px;background:white;cursor:pointer}.gallery-item img{display:block;width:100%;height:180px;object-fit:contain;background:#f9f4f5}.gallery-item span{display:block;margin-top:6px;color:#93657b;font:11px Georgia,serif}.lightbox{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:15px;background:#261923dd}.lightbox.show{display:flex}.lightbox img{max-width:min(94vw,800px);max-height:90vh;object-fit:contain;border:7px solid white;border-radius:3px}.lightbox button{position:absolute;top:16px;right:18px;width:40px;height:40px;border:0;border-radius:50%;background:white;color:#78475f;font:26px Arial,sans-serif;cursor:pointer}
+.adventure-list{display:grid;gap:8px}.adventure{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:1px solid #ecd0db;border-radius:12px;background:white;color:#80566a;text-align:left;font:13px/1.45 Arial,sans-serif;cursor:pointer}.adventure .check{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border:1px solid #e0afc2;border-radius:50%;color:transparent}.adventure.selected{background:#fae4ec;border-color:#d68ba8}.adventure.selected .check{background:#d987a5;color:white;border-color:#d987a5}
+.promise,.letter-paper{padding:20px 18px;border:1px solid #eed9df;border-radius:4px;background:linear-gradient(#fffdfa,#fff9f7);box-shadow:0 6px 17px #7d455a12;color:#765568;font:14px/1.9 Georgia,serif;white-space:pre-line;text-align:left}
+.future-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}.future-card{padding:14px 8px;border:1px solid #ead0da;border-radius:13px;background:#fff;text-align:center}.future-card span{display:block;margin-bottom:7px;font-size:25px}.future-card strong{display:block;color:#8a526b;font:12px/1.4 Arial,sans-serif}.future-card small{display:block;margin-top:5px;color:#9a7988;font:10px/1.4 Arial,sans-serif}
+.envelope-button{display:block;width:min(220px,75%);height:145px;margin:12px auto;border:1px solid #e6b9ca;border-radius:9px;background:linear-gradient(145deg,#fff8fa,#f4d5e0);color:#c66e91;font-size:42px;cursor:pointer;box-shadow:0 8px 20px #8d47631a;position:relative}.envelope-button:after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(145deg,transparent 49%,#eec9d6 50%) left bottom/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#f4dce4 50%) right bottom/50% 100% no-repeat;pointer-events:none}.letter-paper{display:none;margin-top:15px;animation:fade .3s ease both}.letter-paper.show{display:block}
+.final-photo{max-width:440px;margin:18px auto 18px;padding:10px 10px 14px;border:1px solid #efd9df;background:#fff;box-shadow:0 10px 25px #6c3d4f24;transform:rotate(-.6deg)}.final-photo img{display:block;width:100%;max-height:520px;object-fit:contain;background:#f8f5f5}.final-photo figcaption{margin-top:9px;color:#a06f83;font:italic 12px Georgia,serif;text-align:center}
+.hug-line{margin:20px auto 0;text-align:center}.hug-line button{border:1px solid #e8c0ce;border-radius:22px;padding:9px 14px;background:#fff;color:#a05a78;font:11px Arial,sans-serif;cursor:pointer}.hug-message{min-height:18px;margin:7px 0 0;color:#a05a78;font:11px Arial,sans-serif}
+.burst-heart{position:fixed;z-index:20;pointer-events:none;font-size:21px;animation:burst 1.15s ease-out forwards}@keyframes burst{0%{transform:translate(0,0) scale(.45);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.15) rotate(var(--r));opacity:0}}
+@media(max-width:760px){.calendar{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.door{min-height:116px}.door .number{font-size:30px}.board-shell{padding:10px}}
+@media(max-width:480px){.page{width:94%;padding-top:18px}.calendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:106px;padding:10px 5px}.door .number{font-size:28px}.door .label{font-size:9px}.modal{padding:25px 15px 20px;border-radius:20px}.photo-pair{gap:7px}.photo-pair img{max-height:230px}.gallery-item img{height:145px}.future-cards{grid-template-columns:1fr}.coupon-grid{grid-template-columns:1fr 1fr}.flip-card{min-height:75px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+<main class="page">
+  <header>
+    <div class="eyebrow">Un detalle hecho pensando en ti</div>
+    <h1>24 días <em>contigo</em></h1>
+    <p class="subtitle">Cada ventanita guarda un recuerdo, una sorpresa o algo que quería decirte. Ábrelas poquito a poquito. 💗</p>
+    <div class="date-pill">♡ 1 al 24 de diciembre de 2026 ♡</div>
+    <section class="countdown-panel" id="countdownPanel" aria-live="polite" aria-atomic="true">
+      <p class="countdown-title" id="countdownTitle">La próxima sorpresa se abre en</p>
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="countdown-unit"><strong id="countDays">00</strong><span>Días</span></div>
+        <div class="countdown-unit"><strong id="countHours">00</strong><span>Horas</span></div>
+        <div class="countdown-unit"><strong id="countMinutes">00</strong><span>Minutos</span></div>
+        <div class="countdown-unit"><strong id="countSeconds">00</strong><span>Segundos</span></div>
+      </div>
+      <p class="countdown-note" id="countdownNote">La siguiente ventanita se desbloquea a las 12:00 a. m., hora de Colombia.</p>
+    </section>
+  </header>
+  <section class="board-shell" aria-label="Calendario de Adviento">
+    <div class="board">
+      <div class="board-heading">Pequeños recuerdos, mucho amor</div>
+      <div class="calendar" id="calendar"></div>
+    </div>
+  </section>
+  <p class="footer-note">Los días que ya abriste siempre estarán ahí para volver a visitarlos.</p>
+  <footer>Hecho con cariño, solo para ti <span class="heart-mark">♥</span></footer>
+</main>
+
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <section class="modal" id="modal">
+    <button class="close" id="close" type="button" aria-label="Cerrar">×</button>
+    <div class="reveal" aria-hidden="true"><div class="reveal-hearts">💕</div><div class="reveal-love">TE AMO</div></div>
+    <div class="day-label" id="dayLabel"></div>
+    <h2 id="modalTitle"></h2>
+    <p class="modal-copy" id="modalCopy"></p>
+    <div class="content" id="content"></div>
+    <div class="hug-line"><button type="button" id="hugButton">♡ Mandarte un abrazo</button><div class="hug-message" id="hugMessage" aria-live="polite"></div></div>
+  </section>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada"><button type="button" id="lightboxClose" aria-label="Cerrar foto">×</button><img id="lightboxImage" alt="Recuerdo ampliado"></div>
+
+<script>
+(() => {
+  'use strict';
+  const PREVIEW_ALL = false; // En index.html, cada día se desbloquea a medianoche de Colombia.
+  const YEAR = 2026;
+  const MONTH = 11; // Diciembre: enero = 0.
+  const A = 'assets/';
+  const P = A + 'photos/';
+  const V = A + 'videos/';
+  const S = A + 'audio/';
+  const spotifySearch = 'https://open.spotify.com/search/YOKO%20%C3%81lvaro%20D%C3%ADaz';
+
+  const days = [
+    {title:'Nuestra primera foto',short:'Primera foto',icon:'📷',kind:'photo',copy:'Quería que nuestro primer día comenzara con este recuerdo. Tal vez en ese momento no imaginábamos todo lo que vendría después, pero hoy esta foto significa muchísimo para mí. Me gusta pensar que, entre tantas personas y tantos momentos, la vida hizo que coincidiéramos. Si pudiera volver a ese instante, volvería a elegir estar a tu lado. 💗',image:'PRIMERA FOTO.jpeg',caption:'Un comienzo que guardo con mucho cariño.'},
+    {title:'El comienzo de todo',short:'El comienzo',icon:'💬',kind:'photo',copy:'Me gusta volver a esta conversación y recordar cómo empezó todo. Un “holaa”, un “¿qué hace?” y, sin darnos cuenta, fuimos encontrando motivos para seguir hablando. Qué bonito es mirar atrás y saber que de algo tan sencillo nació una historia que hoy significa tanto para nosotros.',image:'EL COMIENZO DE TODO.jpeg',caption:'A veces todo empieza con un simple “holaa”.'},
+    {title:'Nuestra primera salida',short:'Primera salida',icon:'🌷',kind:'pair',copy:'Nuestra primera salida tenía que estar aquí. Guardo con cariño porque fue la primera vez q salimos fue despues de un año de conocernos JAJAJA, los nervios cuando hable con tu familia y la emoción de compartir tiempo contigo. Me gusta pensar que todavía nos esperan muchos lugares por conocer y un montón de momentos que vamos a querer recordar.',images:[['NUESTRA PRIMERA SALIDA.jpeg','Ese día juntos.'],['PRIMERA SALIDA.jpeg','Otra parte de ese recuerdo.']]},
+    {title:'Nuestro primer te amo',short:'Primer te amo',icon:'💌',kind:'scratchPhoto',copy:'Hay palabras que se quedan guardadas para siempre. Nuestro primer “te amo” es una de ellas. Cada vez que vuelvo a ese momento me acuerdo de lo bonito que fue habertelo dicho y ver q me lo dijiste y saber q el primer te amo fue de tu parte lastima q se me perdio esa cap y de todo lo que significaba. Y hoy quiero repetírtelo: TE AMO AMOR. 💗',image:'PRIMER TE AMO.jpeg',caption:'Tres palabras que guardo para siempre.',reveal:'Desde aquel primer “te amo” hay algo que no ha cambiado: me sigue haciendo feliz poder decírtelo. 💗'},
+    {title:'Un recuerdo por reconstruir',short:'Rompecabezas',icon:'🧩',kind:'puzzle',copy:'Hay recuerdos que se disfrutan hasta en pedacitos. Hoy te toca juntar las piezas para descubrir esta foto. Cuando termines, vas a tener un pequeño recuerdo nuestro completo otra vez. 💕',image:'ROMPECABEZAS.jpeg'},
+    {title:'Tres corazoncitos secretos',short:'Tres corazones',icon:'💕',kind:'hearts',copy:'Hoy escondí tres mensajitos para ti. Toca cada corazón y descubre uno por uno. No te olvides de abrir los tres. 💕',messages:['Amo tu sonrisa, porque tiene esa capacidad tan bonita de alegrarme incluso los días más normales.','Amo tu forma de ser y esos pequeños detalles que te hacen única.','Amo compartir mi tiempo contigo. Hasta los momentos sencillos se vuelven especiales cuando estás tú.']},
+    {title:'Diez cosas que amo de ti',short:'10 razones',icon:'💗',kind:'flip',copy:'Podría escribir muchas más, pero hoy quise dejarte diez. Toca cada tarjetita para descubrirlas. Y sí, podría seguir llenando tarjetas. 💗',cards:['Tus ojos.','Tu humor.','Tu personalidad.','Tu sonrisa.','Tus labios.','Tu pelo.','Tu voz.','Que seas tú, Vianca.','Lo única que eres.','Absolutamente todo.']},
+    {title:'Nuestra canción',short:'Nuestra canción',icon:'🎵',kind:'song',copy:'YOKO fue la primera canción que me dedicaste, junto con la primera carta que me regalaste. Por eso la guardo con un cariño especial. Quería que también tuviera su propio día aquí. Cada vez que la escuches, ojalá vuelvas un poquito a ese recuerdo. 💗'},
+    {title:'Dos cupones para ti',short:'Cupones',icon:'🎟️',kind:'coupons',copy:'Hoy tienes dos cuponcitos. Puedes guardarlos y canjearlos cuando quieras. Lo bonito es que los dos terminan en tiempo juntos. 💕',coupons:[{title:'Una salida juntos',desc:'Tú eliges el plan y yo pongo las ganas de compartirlo contigo.',detail:'Este cupón vale por una salida juntos, elegida por ti. 💗'},{title:'Un día para hacer las paces',desc:'Con cariño, conversación y muchos abrazos.',detail:'Este cupón vale por dejar el orgullo a un lado, escucharnos, hablar con cariño y volver a estar cerquita. 💗'}]},
+    {title:'Dos pedacitos de mi voz',short:'Mi voz',icon:'🎧',kind:'audio',copy:'Hoy quería dejarte algo que puedas escuchar cuando quieras. Son dos audios para que tengas un pedacito de mi voz cerquita, incluso cuando no estemos juntos. 💗',audio:[['audio-uno.mp3','Un primer mensajito'],['audio-dos.mp3','Otro pedacito de mí']]},
+    {title:'Si pudieras verte con mis ojos',short:'Con mis ojos',icon:'✨',kind:'scratch',copy:'Hay algo que quiero que leas despacito. Raspa la tarjetita y descubre lo que quiero decirte. 💗',reveal:'Quisiera que por un momento pudieras verte como yo te veo. Que pudieras reconocer lo hermosa que eres, lo valiosa que eres y todas esas cosas maravillosas que a veces quizás no notas de ti misma. No tienes que ser perfecta para ser increíble. A mí me encanta que seas tú, con cada una de tus cualidades y cada una de tus pequeñas imperfecciones.'},
+    {title:'Nuestro frasquito de amor',short:'Frasquito',icon:'🫙',kind:'jar',copy:'Llené este frasquito con pequeños papelitos. Toca para sacar uno y, cuando quieras, puedes sacar otro. Ojalá alguno te saque una sonrisa. 💕',messages:['Eres una de mis coincidencias favoritas.','Me encanta cuando me cuentas cualquier cosita de tu día.','Quiero seguir conociendo cada versión de ti.','Tu sonrisa es uno de mis lugares favoritos.','Gracias por hacer especiales hasta los días normales.','Te elegiría para compartir otro montón de recuerdos.']},
+    {title:'Nuestro momento más gracioso',short:'Un momento',icon:'😂',kind:'video',copy:'JAJAJA, este recuerdo tenía que tener su propio día. Hay momentos que no necesitan demasiada explicación: basta con volver a verlos y acordarnos de nuestras formas tan raras de ser. 💗',video:'MOMENTO GRACIOSO VIDEO.mp4'},
+    {title:'¿Cuánto me conoces?',short:'Minijuego',icon:'🎮',kind:'quiz',copy:'A ver cuánto recuerdas de nuestra historia y de las cositas que sabes de mí. Responde estas cinco preguntitas. Al final tienes una sorpresa. 💋',questions:[
+      {q:'¿Cuál es mi comida favorita?',options:['Pizza','Hamburguesa','Pasta'],answer:0},
+      {q:'¿Dónde nos vimos por primera vez?',options:['En mi casa','En un parque','En el colegio'],answer:0},
+      {q:'¿Qué te enseñé a jugar aquel día?',options:['Roblox','Minecraft','Free Fire'],answer:1},
+      {q:'¿Qué canción me dedicaste junto con tu primera carta?',options:['YOKO — Álvaro Díaz','Otra canción','Una playlist'],answer:0},
+      {q:'¿A qué lugar me gustaría ir contigo?',options:['Guatapé','A la playa','A un concierto'],answer:0}
+    ]},
+    {title:'Nuestro meme oficial',short:'Nuestro meme',icon:'😹',kind:'photo',copy:'JAJAJAJA, perdón, pero esto tenía que estar en nuestro calendario. Que nunca nos falten las bromas, las rarezas y esas cosas que solo nosotros entendemos. 💗',image:'MEME NUESTRO.jpeg',caption:'Nuestro humor también es parte de nuestra historia.'},
+    {title:'Un video para ti',short:'Un video',icon:'🎬',kind:'video',copy:'Quería guardar este video para que tengas un pedacito de mí aquí. Ojalá lo veas con una sonrisa y lo puedas volver a abrir cuando quieras. A y cuando lo abras avisame que viene con otra sorpresa. 💗',video:'VIDEO ESPECIAL PARA ELLA.mp4'},
+    {title:'Todo me recuerda a ti',short:'Nuestra galería',icon:'📸',kind:'gallery',copy:'A veces una canción, un lugar, una foto o un detalle cualquiera me hace pensar en ti. Guardé estas imágenes porque cada una me recuerda un pedacito de nuestra historia. Toca las que quieras para verlas más grandes. 💗',gallery:[
+      ['TODO ME RECUERDA A TI.jpeg','Un detalle que se quedó en mi memoria.'],
+      ['TODO ME RECUERDA A TI2.jpeg','Un cielo que quise guardar.'],
+      ['TODO ME RECUERDA A TI3.jpeg','Nosotros, en una de nuestras fotos.'],
+      ['TODO ME RECUERDA A TI4.jpeg','Un momento y un detalle especial.'],
+      ['TODO ME RECUERDA A TI5.jpeg','Una carta que merece quedarse guardada.'],
+      ['TODO ME RECUERDA A TI6.jpeg','Esos ojitos que me encantan.']
+    ]},
+    {title:'Galletitas del destino',short:'Galletitas',icon:'🥠',kind:'fortune',copy:'Abre una galletita y descubre el mensajito que te tocó. Puedes sacar varias; hoy todas tienen algo bonito para ti. 💗',messages:['Hoy tienes una misión: sonreír, porque alguien está pensando en ti. 💗','Se aproxima una dosis de abrazos y besitos. No aceptamos devoluciones.','Tu sonrisa es uno de mis paisajes favoritos.','El destino tuvo buen gusto cuando hizo que nuestros caminos se cruzaran.','Recordatorio: eres muy amada, muy especial y mereces cosas preciosas.']},
+    {title:'Aventuras pendientes',short:'Nuestros planes',icon:'🌙',kind:'adventures',copy:'Hay un montón de cosas que todavía quiero vivir contigo. Marca las que también te hagan ilusión y así vamos armando nuestra pequeña lista. 💗',plans:['Ver juntos un atardecer.','Conocer un pueblito y recorrer sus calles.','Hacer un picnic juntos.','Tener una cita bajo las estrellas.','Conocer un restaurante especial.']},
+    {title:'Una promesa para nosotros',short:'Una promesa',icon:'🤍',kind:'promise',copy:'',text:'Mi niña, no quiero prometerte que todos los días serán perfectos, porque sé que la vida no funciona así. Pero sí quiero prometerte que voy a seguir esforzándome por cuidar lo que tenemos, escucharte, respetarte, aprender de nuestros errores y demostrarte con acciones el cariño que siento por ti. Quiero que construyamos algo bonito, sincero y lleno de momentos que nos hagan felices.'},
+    {title:'Imaginemos nuestro futuro',short:'Nuestro futuro',icon:'🌅',kind:'future',copy:'',text:'Mi amor, me ilusiona pensar en todas las cosas que todavía nos faltan por vivir. Quiero conocer Guatapé contigo, pasar un día entero en un parque de diversiones y llenarnos de fotos, risas y recuerdos. Pero, más que cualquier lugar o plan, me imagino a tu lado, con el mismo amor y con esa paz tan bonita que siento cuando estoy contigo. Ojalá la vida nos regale muchos días así.'},
+    {title:'Para cuando necesites un abrazo',short:'Una carta',icon:'✉️',kind:'letter',copy:'Guardé estas palabras para un día en el que necesites un poquito de cariño. Toca el sobre para abrirlo. 💗',text:'Hola, mi niña.\n\nSi estás leyendo esto porque hoy no ha sido tu mejor día, quiero que respires un poquito y recuerdes algo: no tienes que poder con todo siempre. Está bien cansarse, llorar y tener días difíciles.\n\nQuiero que sepas que eres importante, que mereces muchísimo amor y que no tienes que esconder lo que sientes. Ojalá pudiera abrazarte ahora mismo y recordarte lo maravillosa que eres.\n\nTe mando todos los abrazos que caben en este mensaje. 💗'},
+    {title:'Tengo algo preparado para ti',short:'Una sorpresa',icon:'🎁',kind:'clue',copy:'Ya casi llegamos al final, pero todavía nos queda algo por vivir fuera de esta pantalla. Toca para descubrir tu pista. 💕',reveal:'Quiero invitarte a una salida sorpresa. No te voy a contar todavía cuándo ni a dónde; solo guarda un ratito para nosotros y ven con ganas de pasarla bonito. Lo demás lo dejo en secreto por ahora. 💗'},
+    {title:'Mi mejor regalo eres tú',short:'Mi verdadera reina',icon:'👑',kind:'final',copy:'',image:'DIA 24 - MI VERDADERA REINA.jpeg',caption:'Un momento que quiero guardar para siempre.',text:'Mi verdadera reina, llegamos al último día de este pequeño calendario que preparé pensando en ti.\n\nDurante estos 24 días quise regalarte un pedacito de nuestra historia, recordar momentos que para mí significan muchísimo y mostrarte algunas de las razones por las que eres una persona tan especial en mi vida.\n\nNo solamente me gustan nuestras fotografías bonitas, nuestras salidas o nuestros momentos especiales. También me encantan nuestras conversaciones, nuestras tonterías, nuestras risas y esos días normales en los que simplemente puedo compartir un ratito contigo.\n\nGracias por cada recuerdo, cada sonrisa, cada abrazo y cada instante que hemos compartido. Todavía nos quedan muchísimas fotografías por tomar, lugares por conocer, canciones por dedicar y experiencias por vivir.\n\nEntre tantas personas en el mundo, me hace muy feliz que seas tú con quien puedo compartir esta historia. Ojalá algún día volvamos a abrir este calendario y nos riamos de todos estos recuerdos, mientras seguimos creando muchos más.\n\nTe amo muchísimo. Feliz Navidad, mi verdadera reina. 💗'}
+  ];
+
+  const calendar=document.getElementById('calendar');
+  const backdrop=document.getElementById('backdrop');
+  const modal=document.getElementById('modal');
+  const content=document.getElementById('content');
+  const lightbox=document.getElementById('lightbox');
+  const lightboxImage=document.getElementById('lightboxImage');
+  let lastFocused=null;
+
+  function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+  function asset(folder,name){return folder+encodeURIComponent(name).replace(/%2F/g,'/');}
+  function unlockTimestamp(day){
+    const month=String(MONTH+1).padStart(2,'0');
+    const date=String(day).padStart(2,'0');
+    // Colombia usa UTC-05:00; el desbloqueo ocurre a las 00:00 hora de Bogotá.
+    return new Date(`${YEAR}-${month}-${date}T00:00:00-05:00`).getTime();
+  }
+  function isUnlocked(day){return PREVIEW_ALL||Date.now()>=unlockTimestamp(day);}
+  function heartBurst(origin){const rect=origin?.getBoundingClientRect();const x=rect?rect.left+rect.width/2:innerWidth/2;const y=rect?rect.top+rect.height/2:innerHeight/2;for(let i=0;i<13;i++){const h=el('span','burst-heart',['💕','♡','♥'][i%3]);h.style.left=x+'px';h.style.top=y+'px';h.style.setProperty('--x',((Math.random()-.5)*210)+'px');h.style.setProperty('--y',(-45-Math.random()*150)+'px');h.style.setProperty('--r',((Math.random()-.5)*65)+'deg');document.body.appendChild(h);setTimeout(()=>h.remove(),1250);}}
+  function addButton(parent,label,action,primary=false){const b=el('button','soft-button'+(primary?' primary':''),label);b.type='button';b.addEventListener('click',action);parent.appendChild(b);return b;}
+  function addPhoto(parent,name,caption,extra=''){const fig=el('figure','photo-card'+(extra?' '+extra:''));const img=el('img');img.src=asset(P,name);img.alt=caption||'Un recuerdo nuestro';img.loading='lazy';img.addEventListener('click',()=>showLightbox(img.src,img.alt));img.style.cursor='zoom-in';const cap=el('figcaption','photo-caption',caption||'Un recuerdo nuestro.');fig.append(img,cap);parent.appendChild(fig);return fig;}
+  function addVideo(parent,name){const v=el('video','media-video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=asset(V,name);v.setAttribute('aria-label','Video para ti');parent.appendChild(v);}
+  function showLightbox(src,alt){lightboxImage.src=src;lightboxImage.alt=alt;lightbox.classList.add('show');}
+  function hideLightbox(){lightbox.classList.remove('show');lightboxImage.removeAttribute('src');}
+  function openDay(index){const day=days[index];lastFocused=document.activeElement;document.getElementById('dayLabel').textContent=`Día ${index+1} · Diciembre`;document.getElementById('modalTitle').textContent=day.title;document.getElementById('modalCopy').textContent=day.copy||'';content.replaceChildren();document.getElementById('hugMessage').textContent='';renderDay(day);backdrop.classList.add('show');modal.scrollTop=0;heartBurst();document.getElementById('close').focus();}
+  function addActivityIntro(text){content.appendChild(el('p','activity-intro',text));}
+  function renderDay(day){
+    if(day.kind==='photo'){addPhoto(content,day.image,day.caption);}
+    if(day.kind==='pair'){const pair=el('div','photo-pair');day.images.forEach(([src,cap])=>addPhoto(pair,src,cap));content.appendChild(pair);}
+    if(day.kind==='scratchPhoto'){addPhoto(content,day.image,day.caption);renderScratch(day.reveal);}
+    if(day.kind==='puzzle')renderPuzzle(day.image);
+    if(day.kind==='hearts')renderHearts(day.messages);
+    if(day.kind==='flip')renderFlip(day.cards);
+    if(day.kind==='song')renderSong();
+    if(day.kind==='coupons')renderCoupons(day.coupons);
+    if(day.kind==='audio')renderAudio(day.audio);
+    if(day.kind==='scratch')renderScratch(day.reveal);
+    if(day.kind==='jar')renderJar(day.messages);
+    if(day.kind==='video')addVideo(content,day.video);
+    if(day.kind==='quiz')renderQuiz(day.questions);
+    if(day.kind==='gallery')renderGallery(day.gallery);
+    if(day.kind==='fortune')renderFortune(day.messages);
+    if(day.kind==='adventures')renderAdventures(day.plans);
+    if(day.kind==='promise'){content.appendChild(el('div','promise',day.text));}
+    if(day.kind==='future')renderFuture(day.text);
+    if(day.kind==='letter')renderLetter(day.text);
+    if(day.kind==='clue')renderClue(day.reveal);
+    if(day.kind==='final'){addPhoto(content,day.image,day.caption,'final-photo');content.appendChild(el('div','letter-paper show',day.text));}
+  }
+  function renderPuzzle(imageName){
+    addActivityIntro('Intercambia dos piezas a la vez hasta ordenar la fotografía.');
+    const grid=el('div','puzzle-grid');grid.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:360px;margin:0 auto;border:5px solid white;border-radius:12px;overflow:hidden;box-shadow:0 7px 20px #68405222';
+    const status=el('p','status','Elige una pieza y luego otra para intercambiarlas.');let order=Array.from({length:9},(_,i)=>i),selected=null;
+    function shuffle(){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}if(order.every((v,i)=>v===i))[order[0],order[1]]=[order[1],order[0]];selected=null;draw();status.textContent='¡Listo! Encuentra el orden de la foto.';}
+    function draw(){grid.replaceChildren();order.forEach((piece,pos)=>{const b=el('button','puzzle-piece');b.type='button';b.setAttribute('aria-label',`Pieza ${piece+1}`);b.style.cssText=`aspect-ratio:1;border:0;background-image:url("${asset(P,imageName)}");background-size:300% 300%;background-position:${(piece%3)*50}% ${Math.floor(piece/3)*50}%;cursor:pointer;min-width:0;${selected===pos?'outline:3px solid #c86d91;outline-offset:-3px;':''}`;b.addEventListener('click',()=>{if(selected===null){selected=pos;draw();status.textContent='Ahora toca la segunda pieza.';}else if(selected===pos){selected=null;draw();status.textContent='Selección cancelada.';}else{[order[selected],order[pos]]=[order[pos],order[selected]];selected=null;draw();if(order.every((v,i)=>v===i)){status.textContent='¡Lo lograste! Reconstruiste nuestro recuerdo. 💕';heartBurst(b);}else status.textContent='¡Bien! Sigue probando.';}});grid.appendChild(b);});}
+    content.append(grid,status);addButton(content,'Mezclar las piezas otra vez',shuffle);shuffle();
+  }
+  function renderHearts(messages){addActivityIntro('Toca los tres corazones para descubrir tus mensajitos.');const row=el('div','heart-row'),list=el('div','revealed-list'),status=el('p','status','Has encontrado 0 de 3.');let count=0;messages.forEach((m,i)=>{const b=el('button','secret-heart','♡');b.type='button';b.setAttribute('aria-label',`Corazón secreto ${i+1}`);b.addEventListener('click',()=>{if(b.classList.contains('found'))return;b.classList.add('found');b.textContent='♥';list.appendChild(el('div','revealed-note',m));count++;status.textContent=`Has encontrado ${count} de 3.${count===3?' Los encontraste todos. 💗':''}`;heartBurst(b);});row.appendChild(b);});content.append(row,list,status);}
+  function renderFlip(cards){addActivityIntro('Toca cada tarjeta para darle la vuelta.');const grid=el('div','flip-grid');cards.forEach((text,i)=>{const b=el('button','flip-card');b.type='button';const front=el('span','front',`♡ ${i+1}`),back=el('span','back',text);b.append(front,back);b.addEventListener('click',()=>b.classList.toggle('flipped'));grid.appendChild(b);});content.appendChild(grid);}
+  function renderSong(){const box=el('div','song-box');box.appendChild(el('span','song-name','YOKO'));box.appendChild(el('div','','Álvaro Díaz'));box.appendChild(el('p','song-note','La primera canción que me dedicaste, junto con tu primera carta. 💗'));const link=el('a','soft-button primary','▶ Escuchar en Spotify');link.href=spotifySearch;link.target='_blank';link.rel='noopener noreferrer';box.appendChild(link);content.appendChild(box);}
+  function renderCoupons(coupons){const grid=el('div','coupon-grid');coupons.forEach((c,i)=>{const b=el('button','coupon');b.type='button';b.append(el('span','ticket-icon','♡'),el('strong','',c.title),el('small','',c.desc));b.addEventListener('click',()=>{if(b.classList.contains('revealed'))return;b.classList.add('revealed');b.replaceChildren(el('span','ticket-icon','💗'),el('strong','',c.title),el('small','',c.detail));heartBurst(b);});grid.appendChild(b);});content.appendChild(grid);}
+  function renderAudio(items){const stack=el('div','audio-stack');items.forEach(([src,label])=>{const box=el('div','audio-card');box.appendChild(el('strong','',label));const audio=el('audio');audio.controls=true;audio.preload='metadata';audio.src=asset(S,src);audio.setAttribute('aria-label',label);box.appendChild(audio);stack.appendChild(box);});content.appendChild(stack);}
+  function renderScratch(message){addActivityIntro('Desliza el dedo o el mouse por encima para descubrir lo que hay debajo.');const wrap=el('div','scratch-wrap'),hidden=el('div','scratch-message',message),canvas=el('canvas','scratch-canvas');canvas.width=720;canvas.height=300;wrap.append(hidden,canvas);content.appendChild(wrap);const ctx=canvas.getContext('2d');const grad=ctx.createLinearGradient(0,0,720,300);grad.addColorStop(0,'#e9b4c7');grad.addColorStop(1,'#c87597');ctx.fillStyle=grad;ctx.fillRect(0,0,720,300);ctx.fillStyle='#fff';ctx.font='bold 27px Arial';ctx.textAlign='center';ctx.fillText('RASPA AQUÍ ♡',360,158);let drawing=false,strokes=0,revealed=false;function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}function reveal(){if(revealed)return;revealed=true;canvas.style.transition='opacity .4s';canvas.style.opacity='0';setTimeout(()=>canvas.remove(),420);status.textContent='💗';heartBurst(wrap);}canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const p=point(e);ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(p.x,p.y,28,0,Math.PI*2);ctx.fill();});canvas.addEventListener('pointermove',e=>{if(!drawing||revealed)return;const p=point(e);ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(p.x,p.y,29,0,Math.PI*2);ctx.fill();if(++strokes>34)reveal();});canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);const status=el('p','status','');content.appendChild(status);addButton(content,'Descubrir mensaje',reveal);}
+  function renderJar(messages){const jar=el('button','jar-button','🫙');jar.type='button';jar.setAttribute('aria-label','Sacar un mensajito del frasco');const result=el('div','note-result','Toca el frasquito para sacar un papelito.');let bag=[];function refill(){bag=messages.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}}jar.addEventListener('click',()=>{if(!bag.length)refill();jar.classList.remove('shake');void jar.offsetWidth;jar.classList.add('shake');result.textContent=messages[bag.pop()];heartBurst(jar);});content.append(jar,result);refill();}
+  function renderQuiz(questions){const box=el('div','activity'),progress=el('div','quiz-progress','Pregunta 1 de 5'),q=el('div','quiz-question'),options=el('div','quiz-options'),status=el('p','status','');let current=0,score=0,answered=false;const next=el('button','soft-button primary','Siguiente');next.type='button';next.hidden=true;function draw(){answered=false;progress.textContent=`Pregunta ${current+1} de ${questions.length}`;q.textContent=questions[current].q;options.replaceChildren();status.textContent='';next.hidden=true;questions[current].options.forEach((answer,i)=>{const b=el('button','quiz-option',answer);b.type='button';b.addEventListener('click',()=>{if(answered)return;answered=true;const ok=i===questions[current].answer;if(ok)score++;b.classList.add('chosen');[...options.children].forEach(x=>x.disabled=true);status.textContent=ok?'¡Muy bien! 💗':'JAJAJA, casi. ¡Vamos con la siguiente!';next.hidden=false;next.textContent=current===questions.length-1?'Ver resultado':'Siguiente pregunta';});options.appendChild(b);});}next.addEventListener('click',()=>{if(current<questions.length-1){current++;draw();}else{progress.textContent='¡Terminaste!';q.textContent=`Tu resultado: ${score} de ${questions.length}`;options.replaceChildren();status.textContent='Gracias por jugar. Más que acertar todo, me encanta que podamos recordar cómo empezó nuestra historia. Te debo muchos besitos. 💋';next.hidden=true;heartBurst(box);}});box.append(progress,q,options,status,next);content.appendChild(box);draw();}
+  function renderGallery(items){const grid=el('div','gallery-grid');items.forEach(([src,caption],i)=>{const b=el('button','gallery-item');b.type='button';const img=el('img');img.src=asset(P,src);img.alt=caption;img.loading='lazy';b.append(img,el('span','',caption));b.addEventListener('click',()=>showLightbox(img.src,caption));grid.appendChild(b);});content.appendChild(grid);}
+  function renderFortune(messages){const b=el('button','jar-button','🥠');b.type='button';b.setAttribute('aria-label','Abrir una galletita');const result=el('div','note-result','Tu mensajito está dentro…');let bag=[];function refill(){bag=messages.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}}b.addEventListener('click',()=>{if(!bag.length)refill();result.textContent=messages[bag.pop()];b.textContent='💗';heartBurst(b);});content.append(b,result);refill();}
+  function renderAdventures(plans){addActivityIntro('Marca las que te gustaría vivir conmigo.');const list=el('div','adventure-list'),status=el('p','status','Todavía nos quedan muchos planes por cumplir.');plans.forEach(plan=>{const b=el('button','adventure');b.type='button';b.append(el('span','check','✓'),el('span','',plan));b.addEventListener('click',()=>{b.classList.toggle('selected');const n=list.querySelectorAll('.selected').length;status.textContent=n?`Ya tenemos ${n} plan${n===1?'':'es'} en nuestra lista. 💗`:'Todavía nos quedan muchos planes por cumplir.';});list.appendChild(b);});content.append(list,status);}
+  function renderFuture(text){content.appendChild(el('div','promise',text));const row=el('div','future-cards');[['📍','Guatapé','Un lugar que quiero conocer contigo.'],['🎢','Un parque de diversiones','Un día de juegos, risas y fotos.'],['🤍','Una vida en paz','Seguir compartiendo el mismo amor.']].forEach(([icon,title,copy])=>{const card=el('div','future-card');card.append(el('span','',icon),el('strong','',title),el('small','',copy));row.appendChild(card);});content.appendChild(row);}
+  function renderLetter(text){const b=el('button','envelope-button','♥');b.type='button';b.setAttribute('aria-label','Abrir la carta');const paper=el('div','letter-paper',text);b.addEventListener('click',()=>{paper.classList.add('show');b.textContent='💗';b.disabled=true;heartBurst(b);});content.append(b,paper);}
+  function renderClue(text){const b=addButton(content,'Descubrir mi pista',()=>{const p=el('div','note-result',text);content.appendChild(p);b.disabled=true;b.textContent='Pista descubierta 💗';heartBurst(b);},true);}
+
+  function renderCalendar(){
+    calendar.replaceChildren();
+    days.forEach((day,index)=>{const n=index+1,open=isUnlocked(n),button=el('button',`door ${['polaroid','envelope',''][index%3]} ${index===23?'special':''}`);button.type='button';button.disabled=!open;button.setAttribute('aria-label',open?`Abrir día ${n}: ${day.short}`:`Día ${n}, se abrirá el ${n} de diciembre`);button.append(el('span','symbol',open?day.icon:'🔒'),el('span','number',String(n).padStart(2,'0')),el('span','label',open?'abrir':'muy pronto'));if(open)button.addEventListener('click',()=>openDay(index));calendar.appendChild(button);});
+  }
+  let lastUnlockedCount=-1;
+  function updateCountdown(){
+    const title=document.getElementById('countdownTitle');
+    const grid=document.getElementById('countdownGrid');
+    const note=document.getElementById('countdownNote');
+    if(PREVIEW_ALL){
+      title.textContent='Vista previa';
+      grid.hidden=true;
+      note.textContent='Los 24 días están abiertos para revisar todas las sorpresas.';
+      return;
+    }
+    const now=Date.now();
+    const unlockedCount=days.filter((_,i)=>now>=unlockTimestamp(i+1)).length;
+    if(unlockedCount!==lastUnlockedCount){renderCalendar();lastUnlockedCount=unlockedCount;}
+    let nextDay=null;
+    for(let day=1;day<=days.length;day++){if(now<unlockTimestamp(day)){nextDay=day;break;}}
+    if(nextDay===null){
+      title.textContent='Ya puedes abrir todos nuestros recuerdos';
+      grid.hidden=true;
+      note.textContent='Las 24 sorpresas están desbloqueadas. ¡Feliz Navidad! 💗';
+      return;
+    }
+    grid.hidden=false;
+    title.textContent=`La sorpresa del día ${nextDay} se abre en`;
+    const remaining=Math.max(0,unlockTimestamp(nextDay)-now);
+    const daysLeft=Math.floor(remaining/86400000);
+    const hours=Math.floor((remaining%86400000)/3600000);
+    const minutes=Math.floor((remaining%3600000)/60000);
+    const seconds=Math.floor((remaining%60000)/1000);
+    document.getElementById('countDays').textContent=String(daysLeft).padStart(2,'0');
+    document.getElementById('countHours').textContent=String(hours).padStart(2,'0');
+    document.getElementById('countMinutes').textContent=String(minutes).padStart(2,'0');
+    document.getElementById('countSeconds').textContent=String(seconds).padStart(2,'0');
+    note.textContent='Se desbloquea a las 12:00 a. m., hora de Colombia. Los días anteriores siempre quedan disponibles.';
+  }
+  renderCalendar();
+  updateCountdown();
+  setInterval(updateCountdown,1000);
+
+  function closeDay(){backdrop.classList.remove('show');content.replaceChildren();if(lastFocused)lastFocused.focus();}
+  document.getElementById('close').addEventListener('click',closeDay);
+  backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeDay();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(lightbox.classList.contains('show'))hideLightbox();else if(backdrop.classList.contains('show'))closeDay();}});
+  document.getElementById('hugButton').addEventListener('click',e=>{document.getElementById('hugMessage').textContent='¡Abrazo recibido! Te mando uno enorme. 💗';heartBurst(e.currentTarget);});
+  document.getElementById('lightboxClose').addEventListener('click',hideLightbox);
+  lightbox.addEventListener('click',e=>{if(e.target===lightbox)hideLightbox();});
+  const glyphs=['♡','♥','💕','❤'];for(let i=0;i<17;i++){const h=el('span','float-heart',glyphs[i%glyphs.length]);h.style.left=((i*41+5)%100)+'%';h.style.fontSize=(14+(i%4)*7)+'px';h.style.animationDuration=(17+(i%6)*3)+'s';h.style.animationDelay=(-i*1.8)+'s';document.getElementById('ambient').appendChild(h);}
+})();
+</script>
+</body>
+</html>
